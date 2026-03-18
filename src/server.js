@@ -29,6 +29,26 @@ app.get("/api/auth", async (_req, res) => {
   }
 });
 
+// API: logout (runs claude auth logout - clears OAuth credentials)
+app.post("/api/auth/logout", async (_req, res) => {
+  try {
+    const { spawn } = await import("child_process");
+    const claudePath = process.env.CLAUDE_PATH || "claude";
+
+    await new Promise((resolve, reject) => {
+      const child = spawn(claudePath, ["auth", "logout"], {
+        stdio: "ignore",
+      });
+      child.on("close", (code) => (code === 0 ? resolve() : reject(new Error(`logout exited ${code}`))));
+      child.on("error", reject);
+    });
+
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // API: trigger Claude.ai Subscription login (spawns claude auth login, opens browser)
 app.post("/api/auth/login", async (_req, res) => {
   try {
@@ -128,5 +148,5 @@ wss.on("connection", (ws, req) => {
 
 server.listen(PORT, () => {
   console.log(`Claude Code Wrapper running at http://localhost:${PORT}`);
-  console.log("Ensure you have run `claude auth login` or set ANTHROPIC_API_KEY");
+  console.log("Open in browser to log in via the web UI");
 });

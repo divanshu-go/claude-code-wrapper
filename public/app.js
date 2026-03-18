@@ -11,6 +11,7 @@ const chat = document.getElementById("chat");
 const input = document.getElementById("input");
 const sendBtn = document.getElementById("send");
 const authStatus = document.getElementById("auth-status");
+const logoutBtn = document.getElementById("logout-btn");
 const toolRequest = document.getElementById("tool-request");
 const toolNameEl = document.getElementById("tool-name");
 const toolDescEl = document.getElementById("tool-desc");
@@ -73,6 +74,24 @@ loginBtn.addEventListener("click", async () => {
   } catch (err) {
     setLoginStatus(err.message || "Failed to start login", "error");
     loginBtn.disabled = false;
+  }
+});
+
+logoutBtn.addEventListener("click", async () => {
+  logoutBtn.disabled = true;
+  try {
+    const res = await fetch("/api/auth/logout", { method: "POST" });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Logout failed");
+    if (ws) {
+      ws.close();
+      ws = null;
+    }
+    showScreen("login");
+  } catch (err) {
+    addMessage(`Logout failed: ${err.message}`, "system");
+  } finally {
+    logoutBtn.disabled = false;
   }
 });
 
