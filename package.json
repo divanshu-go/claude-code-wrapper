@@ -1,0 +1,19 @@
+{
+  "name": "claude-code-wrapper",
+  "version": "1.0.0",
+  "description": "Independent Node.js app wrapping Claude Code CLI with web UI",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "ws": "^8.18.0",
+    "uuid": "^10.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

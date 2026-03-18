@@ -1,0 +1,297 @@
+:root {
+  --bg: #1a1a2e;
+  --bg-alt: #16213e;
+  --fg: #eaeaea;
+  --accent: #0f3460;
+  --accent-light: #e94560;
+  --border: #2a2a4a;
+  --muted: #8892b0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+  background: var(--bg);
+  color: var(--fg);
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.auth-status {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.auth-status.authenticated {
+  color: #4ade80;
+}
+
+.auth-status.unauthenticated {
+  color: #f87171;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.chat {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 300px;
+  padding: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.chat .message {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+}
+
+.chat .message.user {
+  background: var(--accent);
+  margin-left: 2rem;
+}
+
+.chat .message.assistant {
+  background: var(--bg-alt);
+  margin-right: 2rem;
+  border: 1px solid var(--border);
+}
+
+.chat .message.system {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.chat .message pre,
+.chat .message code {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+.input-area {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.input-area textarea {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-alt);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 0.9rem;
+  resize: none;
+}
+
+.input-area textarea:focus {
+  outline: none;
+  border-color: var(--accent-light);
+}
+
+.input-area button {
+  padding: 0.75rem 1.5rem;
+  background: var(--accent-light);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.input-area button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.input-area button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tool-request {
+  padding: 1rem;
+  background: var(--accent);
+  border-radius: 8px;
+  margin-top: 1rem;
+}
+
+.tool-request.hidden {
+  display: none;
+}
+
+.tool-request .tool-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tool-request button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#tool-allow {
+  background: #4ade80;
+  color: #1a1a2e;
+}
+
+#tool-deny {
+  background: #f87171;
+  color: white;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Login screen */
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.login-container {
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+}
+
+.login-illustration {
+  margin-bottom: 2rem;
+}
+
+.clawd-icon {
+  width: 64px;
+  height: auto;
+}
+
+.login-intro {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0 0 0.5rem;
+  line-height: 1.5;
+}
+
+.login-prompt {
+  font-size: 1rem;
+  margin: 0 0 1.5rem;
+}
+
+.login-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-alt);
+  color: var(--fg);
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  margin-bottom: 0.5rem;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.login-btn:hover {
+  border-color: var(--muted);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.login-btn-primary {
+  background: #c55433;
+  border-color: #c55433;
+  color: white;
+}
+
+.login-btn-primary:hover {
+  background: #d97757;
+  border-color: #d97757;
+}
+
+.login-btn-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.login-btn-desc {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.login-status {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 1rem 0;
+}
+
+.login-status.loading {
+  color: var(--fg);
+}
+
+.login-status.error {
+  color: #f87171;
+}
+
+.login-footer {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 2rem 0 0;
+}
+
+.login-footer code {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+}
+
+.chat-screen {
+  min-height: 100vh;
+}
+
+.chat-screen.hidden {
+  display: none !important;
+}
